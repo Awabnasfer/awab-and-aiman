@@ -217,7 +217,7 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
   <div id="note" role="dialog" aria-label="A notebook"><div><img src="img/p-book.webp" alt=""><p>seekh raha hun,<br>der se sahi</p><p>25.01<br>same dua<br>gummy &gt;<br>everything<br>santa is still<br>on duty</p></div></div>
     <div class="dlg" id="pola" role="dialog" aria-label="A polaroid" tabindex="-1"><figure><img data-src="img/polaroid.webp" alt="Awab and Aiman, painted, laughing in a garden"><figcaption>Say gummyyy</figcaption></figure><div id="flash"></div></div>
   <div class="dlg" id="plan" role="dialog" aria-label="The buffet plan" tabindex="-1"><div class="card"><img data-src="img/biryani.webp" alt="" style="height:92px"><h2>The buffet plan</h2><div class="two"><div><b>Awab</b><ol><li>Malai boti</li><li>Malai boti again</li><li>Yakhni pulao</li><li>Diet from tomorrow</li></ol></div><div><b>Aiman</b><ol><li>Pani puri</li><li>Gulab jamun</li><li>Kashmiri chai</li><li>Awab's plate</li></ol></div></div></div></div>
-  <div class="dlg" id="prize" role="dialog" aria-label="You found every secret" tabindex="-1"><div class="card"><img data-src="img/both-eat.webp" alt="" style="height:170px"><h2>You found all 8</h2><p>You are now our VIP guest.</p><p class="big">Your prize: unlimited gulab jamun</p><p>Yes, it's a buffet. Still counts.</p><p class="big" style="color:var(--ink);font-size:22px">Awab &amp; Aiman</p></div></div>
+  <div class="dlg" id="prize" role="dialog" aria-label="You found every secret" tabindex="-1"><div class="card"><img data-src="img/both-eat.webp" alt="" style="height:170px"><h2>You found all 6</h2><p>You are now our VIP guest.</p><p class="big">Your prize: unlimited gulab jamun</p><p>Yes, it's a buffet. Still counts.</p><p class="big" style="color:var(--ink);font-size:22px">Awab &amp; Aiman</p></div></div>
   <p class="sr" id="live" aria-live="polite"></p>
 </main>
 <script>
@@ -231,13 +231,11 @@ const MAPS = {
 const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Aiman's nikkah") +
   '&dates=20270103T120000/20270103T170000&ctz=Asia/Karachi&location=' + encodeURIComponent('Grand Jamia Masjid, Bahria Town, Lahore') +
   '&details=' + encodeURIComponent('Nikkah at 12 noon. Lunch at AlKhan Buffet, Raiwind Road, Lahore. Please reach by 2 pm. The buffet opens at 3 pm.');
-const CHAPTERS = ['A parcel for you', 'The night before', 'One foggy morning', '3 January, 12 noon', '2 pm, and everyone is hungry', 'One last thing'];
-/* ---------- the 8 secrets: name, then the hint ---------- */
+const CHAPTERS = ['A parcel for you', 'One foggy morning', '3 January, 12 noon', '2 pm, and everyone is hungry', 'One last thing'];
+/* ---------- the 6 secrets: name, then the hint ---------- */
 const EGGS = {
   cam: 'On the first page, something wants to take your picture.',
   cap: 'On the first page, someone left a red cap behind.',
-  tank: 'The night before: what does every roof in Lahore have?',
-  moon: 'The night before: the moon knows how to smile.',
   fly: 'In the garden, catch the yellow one.',
   rain: 'At the nikkah, everyone fights for these at the end.',
   plate: 'On the road to lunch, read the number plate.',
@@ -251,7 +249,7 @@ const LINES = {
 };
 /* ---------- drawing positions in a 756 x 1344 picture: [x, y, w, h], or [w, h, rim] for loose pieces ---------- */
 const M = {"doorL":[184.0,425.0,194.5,699.0],"doorR":[378.5,425.0,192.5,699.0],"doorframe":[0,0,756,1344],"cat-sit":[0.0,0.0,220.0,360.5],"cat-sleep":[0.0,0.0,338.5,220.0],"rod":[0.0,0.0,641.5,66.0],"vespa-cut":[37.5,531.5,711.5,790.5],"dusk-cut":[94.5,719.0,578.5,603.0],"dusk-far":[0,0,756,1344],"mosque-far":[0,0,756,950],"arch":[0,0,756,1344],"g-her":[129.0,548.0,280.0,769.5],"g-him":[357.5,486.0,291.5,846.0],"g-blL":[0.0,0.0,291.5,328.5],"g-blR":[401.5,0.0,354.5,482.5],"garden-far":[0,0,756,1344],"n-couple":[-26.0,588.5,808.5,755.0],"him-hang":[282.0,462.5,20.5],"him-sit":[282.0,418.5,20.5],"him-run1":[333.5,395.5,20.5],"him-run2":[321.0,391.5,20.5],"him-knock":[239.5,424.5,20.5],"him-pull":[289.0,412.5,20.5],"him-trip":[401.5,373.0,20.5],"him-jump":[355.0,400.5,20.5],"him-rose":[265.5,444.0,20.5],"him-lie":[320.0,292.0,20.5],"her-hang":[283.0,482.0,20.5],"her-sit":[315.0,415.5,20.5],"her-jump":[310.5,378.0,20.5],"her-pull":[353.0,380.5,20.5],"p-bud":[143.0,268.5],"p-bloom":[231.5,267.0],"p-sign":[306.0,356.0],"p-book":[360.5,241.0],"string":[0.0,0.0,116.0,1112.0],"him-tangle":[246.0,489.0,20.5],"him-push":[317.0,370.0,20.5],"him-duffA":[336.0,391.5,20.5],"him-duffB":[310.0,390.5,20.5],"her-laugh":[298.5,386.0,20.5],"her-para":[337.0,483.5,20.5],"her-catch":[305.0,373.0,20.5],"her-swing":[300.5,393.5,20.5],"her-sign":[275.0,437.5,20.5],"her-ski":[365.5,344.0,20.5],"her-fly":[354.0,304.5,20.5],"her-balance":[318.0,393.0,20.5],"him-faint":[338.5,371.0,20.5],"him-tears":[195.5,401.0,20.5],"him-ski":[358.5,347.5,20.5],"him-fly":[358.5,306.5,20.5],"both-sit":[323.0,309.5,20.5],"both-wave":[359.0,347.5,20.5],"both-eat":[350.0,342.0,20.5],"her-push":[322.5,353.5,20.5],"her-push2":[313.5,353.0,20.5],"her-wipe":[316.0,429.0,20.5],"her-duffA":[320.5,362.5,20.5],"her-duffB":[320.0,362.5,20.5],"him-hungry":[184.5,385.5,20.5],"him-thief":[292.0,407.5,20.5],"him-hush":[186.0,420.5,20.5],"road-far":[0,0,756,1344],"table":[0,0,756,1344],"moon":[40.5,48.5],"night-far":[0,0,756,1344],"roomL":[66.5,384.5,245.5,368.5],"roomR":[446.0,384.5,245.5,368.5],"homeL":[-28.5,335.5,396.0,805.0],"homeR":[389.0,335.5,395.5,805.0],"plant":[95.5,122.5,19.5],"tank":[157.0,124.5,19.5],"row":[1376,524],"hedge":[1376,450],"ball":[282.0,274.5,20.0],"bow":[254.5,213.0,0.0],"knot":[278.5,211.0,0.0],"gtag":[183.0,273.0,20.0],"gummy":[164.5,244.0,20.0],"biryani":[333.5,223.5,20.0],"pouch":[269.5,275.5,19.5],"date1":[90.5,54.5,0.0],"date2":[66.5,85.0,0.0],"sugar1":[67.0,59.5,0.0],"sugar2":[67.5,58.0,0.0],"splash":[199.5,273.5,0.0],"butter":[305.0,237.5,19.5],"board":[348.0,168.0,20.0]};
-const SIDE = ["data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAAAQCgCdASokAEAAPrFInUmnJCKhMrbbMOAWCWMAvRQr0UuOKhOneQL+1pojuf2PqIWf1LVEkzh3y9ri6Pmz6Y+NyktiLgS71ervzw2m2Fkw7ddy21estywDAAD+84HyXOk8xnJgN9vmcXmYYep/RIRNJZYSAG+FKm8k9oMbFN6tmaLrjEnGoHsMw/Efs1PxCVoOl+KJjzd4py7JbZ47slDTeNZevDSgiCNeY2ZA+cjANMvs7TBSUFGvhDJfdBascztPdCyVPJ/huKizGvQUPyfyWdYb3Q47aLRot01N9UPYmaf/GNv7lrabGPbyxxQdPN9YOh3beoVnzYNlVOmWOEtxGIeGEYAA", "data:image/webp;base64,UklGRp4BAABXRUJQVlA4IJIBAAAQCwCdASotAFAAPu1orU+ppiQiLNgKqTAdiWU8sh7HTAELsl6drOwkmC7CH068V6YsMYHZHoVNgMJJRw4Q/LRjF6aNT3PLHRrr9yE1Hltps34fLfNKXYaffI4ic3WzARbYAP7voI/z7V/rbH+Th0p8jdRB2P2GRZskGpCy6AG/hqA4oQ1Zu+UKz5SWWdOWiMOjt/9hcZj/VOrtoNQSpJETHbid0oyQIM/9Emr5U8DG1LeFKVZNDl+o4fwEiDHkXMggVa02rECCYWx8mMgk0jfMduIGQaufUDw3dvyC9CL9nigltnHDT8F7NaRQCPKOK3rYWkA62w1OoUDlb015z1hhbTdS2k6PJ8KXKABYXYrYNTP08xTHEAMPOUICOANukjaDLtcR362UWmgz4PQSYyPHz/GjMEm1YR3xGmcdHMjuo5ZYPJPNwe4dYGfzzgIuPagZ2ChJLkaZuJLNF7ozt6np4/IYzYB5x/kYWy6vj8qKpw4XeQhz/CvYrbMVU75jjqhC8vzD7F4HXA+Cju8IfeEAAAA=", "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwCACdASokAEAAPqVGmkmmJCKhOrTYAMAUiWVqfVHj3UN+cx6WF9/f0qYygWXfqTvmgV09fDpQZC5G2OSJ1TIFQoLIBHk+dQb2rRwAAP70rL3yrzmLm3yqP5qE1L6wtg6YfmXASZY1PnxvS86qCbXIymJmmd6QXVJR14sIndp20yKyQCvFj0gqW+7zCjcB8d3XKX/RUSnwaQ1nNLfCtAMXros8Hk1MNxSg3p2Kq59t0bJInLdT1c79dEZB5MjkhyKHsfVWot2QbhN8YqEi16hRpQwAAA==", "data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAACwDQCdASotAFAAPjUYiEMiIiEZnjdUIANEs4BakMDrWvjonujx7RNASOFZG5R5REVmd+sPUD5QlcPMdueIusN03BH+FwRNqqw0p2cRzuleBEUPMLCyyYnDTqSp5t091JxdHQiA0Hmr5EbWDWdpRb69FEZTv5YAAP70nei2TX1NFvcC6kKSuan9X2Q45/K1J1JgLuVo6sZh8VIi2nAd+WBCMBEMwLDuok/r8zOeSBqx7OscUNIfWFPnaFljyRx+ZorkhPLwk32wmCHdjqK7TtbswdfBgEHd8Ans33fQhK5/JPzh6P1UZmrwnjHLbM4YJM8tgGHgoZCVT5zsvIZVQoXDBIsOrMpuWxhkp5gDVsjW2oU6o39SphmS5IussGrUvE72wbJ8xrY9MHnCESq6YQAPYBFJ7WoBIC7+3jAxI9WbNuXIdUM57L1YNxpn73IqVn0AAA==", "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBwCdASokAEAAPpU+l0mlo6IhOqgAsBKJZQDG69sRZFaBbVsBeOsoGqbU/O2UUqbZQCvLQ8x6kEKMp9v9sa8S9XgtYav4ZTAA/vaqA4T7M0wlCBqQrg5sjSWF7oyI2P5qkbhgihw8RPgs5sQ/FNo+rbGnULoMxncRW+XYgwD5whM67+ZyevglHqC3077aVUoNRgRSwFOJTNynRIzXB5nJ7W/d4oR5w8UgCSOzRAJwez4HGa+kHfUNvKIkxrk+uAA=", "data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAACwCwCdASotAFAAPjkWiEMiISEYhkggA4SygFeftgJ1h/x/igQEEYxWGpd5Lj0HzGI/asbUEyG5qD1WiiC24VbmmoroYWRXkq+JhvgdrZn1E9VzVh4HPvIOELaSWPhnxIlKK9ZQEsAA/vUe7YdBfviUTyOWmUpKhGy7aY/66yTIBg0hPo1FcKe0kaathJpqAclvQQlnz5lvxPLwhZGCoks6zWznVVHrWvnyUMUwzm28WV1e9wwpt97EWRaIV0SO/Z0Mym0o6jtxqdGqZMDaSb6mtzd5T6NjtF54bDdqlWz7fh53HHmZIOqcZE8QVJEUvVccabx68vOH58fgDpLUL331Y0+XWhssej8mLrzowiM87xK2UEdJ/MnXNSQj6UKD7+kfvJoXUvjbojB3LyEnAAAA"];
+const SIDE = ["data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAAAQCgCdASokAEAAPrFInUmnJCKhMrbbMOAWCWMAvRQr0UuOKhOneQL+1pojuf2PqIWf1LVEkzh3y9ri6Pmz6Y+NyktiLgS71ervzw2m2Fkw7ddy21estywDAAD+84HyXOk8xnJgN9vmcXmYYep/RIRNJZYSAG+FKm8k9oMbFN6tmaLrjEnGoHsMw/Efs1PxCVoOl+KJjzd4py7JbZ47slDTeNZevDSgiCNeY2ZA+cjANMvs7TBSUFGvhDJfdBascztPdCyVPJ/huKizGvQUPyfyWdYb3Q47aLRot01N9UPYmaf/GNv7lrabGPbyxxQdPN9YOh3beoVnzYNlVOmWOEtxGIeGEYAA", "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwCACdASokAEAAPqVGmkmmJCKhOrTYAMAUiWVqfVHj3UN+cx6WF9/f0qYygWXfqTvmgV09fDpQZC5G2OSJ1TIFQoLIBHk+dQb2rRwAAP70rL3yrzmLm3yqP5qE1L6wtg6YfmXASZY1PnxvS86qCbXIymJmmd6QXVJR14sIndp20yKyQCvFj0gqW+7zCjcB8d3XKX/RUSnwaQ1nNLfCtAMXros8Hk1MNxSg3p2Kq59t0bJInLdT1c79dEZB5MjkhyKHsfVWot2QbhN8YqEi16hRpQwAAA==", "data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAACwDQCdASotAFAAPjUYiEMiIiEZnjdUIANEs4BakMDrWvjonujx7RNASOFZG5R5REVmd+sPUD5QlcPMdueIusN03BH+FwRNqqw0p2cRzuleBEUPMLCyyYnDTqSp5t091JxdHQiA0Hmr5EbWDWdpRb69FEZTv5YAAP70nei2TX1NFvcC6kKSuan9X2Q45/K1J1JgLuVo6sZh8VIi2nAd+WBCMBEMwLDuok/r8zOeSBqx7OscUNIfWFPnaFljyRx+ZorkhPLwk32wmCHdjqK7TtbswdfBgEHd8Ans33fQhK5/JPzh6P1UZmrwnjHLbM4YJM8tgGHgoZCVT5zsvIZVQoXDBIsOrMpuWxhkp5gDVsjW2oU6o39SphmS5IussGrUvE72wbJ8xrY9MHnCESq6YQAPYBFJ7WoBIC7+3jAxI9WbNuXIdUM57L1YNxpn73IqVn0AAA==", "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBwCdASokAEAAPpU+l0mlo6IhOqgAsBKJZQDG69sRZFaBbVsBeOsoGqbU/O2UUqbZQCvLQ8x6kEKMp9v9sa8S9XgtYav4ZTAA/vaqA4T7M0wlCBqQrg5sjSWF7oyI2P5qkbhgihw8RPgs5sQ/FNo+rbGnULoMxncRW+XYgwD5whM67+ZyevglHqC3077aVUoNRgRSwFOJTNynRIzXB5nJ7W/d4oR5w8UgCSOzRAJwez4HGa+kHfUNvKIkxrk+uAA=", "data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAACwCwCdASotAFAAPjkWiEMiISEYhkggA4SygFeftgJ1h/x/igQEEYxWGpd5Lj0HzGI/asbUEyG5qD1WiiC24VbmmoroYWRXkq+JhvgdrZn1E9VzVh4HPvIOELaSWPhnxIlKK9ZQEsAA/vUe7YdBfviUTyOWmUpKhGy7aY/66yTIBg0hPo1FcKe0kaathJpqAclvQQlnz5lvxPLwhZGCoks6zWznVVHrWvnyUMUwzm28WV1e9wwpt97EWRaIV0SO/Z0Mym0o6jtxqdGqZMDaSb6mtzd5T6NjtF54bDdqlWz7fh53HHmZIOqcZE8QVJEUvVccabx68vOH58fgDpLUL331Y0+XWhssej8mLrzowiM87xK2UEdJ/MnXNSQj6UKD7+kfvJoXUvjbojB3LyEnAAAA"];
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.append(e); return e };
@@ -401,8 +399,8 @@ const KEY = 'awab-aiman-secrets', ids = Object.keys(EGGS); let got = new Set;
 try { got = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter(k => EGGS[k])) } catch (e) {}
 const bears = $('#bears'), hint = $('#hint');
 const paint = () => {
-  const n = got.size, all = n === ids.length; $('#egg').hidden = !n; $('#egg span').textContent = n + '/' + ids.length; $('#egg').setAttribute('aria-label', n + ' of 8 secrets found');
-  $('#found').textContent = all ? 'You found all 8 secrets in this story.' : `8 secrets are hidden in this story. You found ${n || 'none yet'}.`;
+  const n = got.size, all = n === ids.length; $('#egg').hidden = !n; $('#egg span').textContent = n + '/' + ids.length; $('#egg').setAttribute('aria-label', n + ' of 6 secrets found');
+  $('#found').textContent = all ? 'You found all 6 secrets in this story.' : `6 secrets are hidden in this story. You found ${n || 'none yet'}.`;
   bears.replaceChildren(...ids.map((k, i) => { const b = el('button', got.has(k) ? 'on' : ''); b.innerHTML = '<img src="img/gummy.webp" alt="">'; b.setAttribute('aria-label', `Secret ${i + 1}, ${got.has(k) ? 'found' : 'show a hint'}`); b.onclick = () => { play('tick', .5); hint.textContent = got.has(k) ? 'You found this one.' : EGGS[k] }; return b }));
   hint.textContent = all ? '' : 'Tap a grey smile for a hint.'; $('#win').hidden = !all;
 };
@@ -446,7 +444,7 @@ const egg = (id, t) => {
     if (!RM) { hk.sw.animate([{ transform: 'none' }, { transform: 'translateX(1.6em) rotate(5deg)' }, { transform: 'none' }], { duration: 230 }); for (const d of [L, D]) d.animate([{ transform: 'none' }, { transform: `rotateY(${d === L ? 3 : -3}deg)` }, { transform: 'none' }], { duration: 300 }) }
     if (n < 3) return say(n === 1 ? 'Knock again' : 'One more knock', knock);
     cue.hidden = true; live.textContent = 'The doors open.'; seat(hk, 'him-rose'); seat(hs, 'her-jump', 556, 1240, 'foot'); play('doors', .9, 1, .15); setMix({ duff1: .8 });
-    /* the night is already waiting behind the doors */
+    /* the foggy morning is already waiting behind the doors */
     const q = scenes[1]; q.wrap.hidden = false; q.ready(); q.wrap.style.zIndex = 1; s.wrap.style.zIndex = 2; q.style.transform = 'translateZ(-55em)'; stage.style.background = BG[1];
     const o = { duration: 1900, easing: 'cubic-bezier(.5,.05,.3,1)', fill: 'forwards' }; go3(L, [{ transform: 'none' }, { transform: 'rotateY(104deg)' }], o); go3(D, [{ transform: 'none' }, { transform: 'rotateY(-104deg)' }], o);
     later(900, () => petals(22, 378, 900)); const leave = () => shown || dlg.open ? later(400, leave) : go(1); later(1750, leave);
@@ -479,72 +477,25 @@ const egg = (id, t) => {
   };
   s.enter = () => { popIn(A); setMix({ birds: .25, duff1: .3 }); say('Pull the thread', auto, { y: 1122 }); later(1300, () => { if (!open) bub(her.says[0], her, 3000) }); later(4600, () => { if (!open) bub(him.says[0], him) }) };
 }
-/* ---------- 1. the night before ---------- */
-{
-  const s = mk(); scenes.push(s);
-  piece(s, 'night-far', -300, { grow: 1.12, pop: false });
-  { const l = lay(s, -240); for (let i = 0; i < 30; i++) { const x = (i * 197 + 60) % 740, y = (i * 83 + 24) % 380; const k = box(el('i', 'st', l), x, y); k.style.width = k.style.height = .28 + (i % 4) * .09 + 'em'; k.style.animationDelay = -(i % 7) * .6 + 's' } }
-  const moon = piece(s, 'moonP', -200, { b: [586, 178, 110, 132], src: 'moon', pop: false }), eyes = [606, 662].map(x => { const e = box(el('div', 'pz wait', lay(s, -190)), x, 176, 16, 16); Object.assign(e.style, { borderRadius: '50%', background: '#fffbe9', boxShadow: '0 0 1.6em .3em #fff6df99' }); return e });
-  let smile = false; hit(s, 570, 150, 150, 190, 'The moon', b => { smile = true; go3(moon, [{ transform: 'none' }, { transform: 'rotate(60deg) scale(1.15)', offset: .6 }, { transform: 'rotate(46deg)' }], { duration: 800, easing: 'ease-out', fill: 'forwards' }); later(500, () => eyes.forEach(e => { if (e.classList.contains('wait')) { e.classList.remove('wait'); boing(e) } })); later(900, () => bub('Everyone is smiling tonight.', moon, 2600)); egg('moon', b) }, -180);
-  const st = box(el('div', 'pz stars wait', lay(s, -60)), 70, 116, 616); st.innerHTML = '<b>Muhammad Awab Tahir</b><b>&amp; Aiman Naveed</b><i>Two homes, one thread.</i>';
-  const cal = box(el('div', 'pz cal', lay(s, 40)), 278, 112, 200, 214); el('i', 'line', cal).style.left = '49%'; cal.insertAdjacentHTML('beforeend', '<div><i>January 2027</i><b>3</b><u>Sunday</u></div><div><i>January 2027</i><b>2</b><u>Saturday</u></div>'); const page = cal.lastElementChild; cal.firstElementChild.style.cssText += 'background:repeating-linear-gradient(118deg,#cf9a37 0 .34em,#8a5f22 .34em .42em,#ffe9a8 .42em .6em)';
-  const clk = el('b', '', box(el('div', 'pz clk', lay(s, 40)), 228, 338, 300));
-  const hr = piece(s, 'homeR', -4, { b: [425.7, 576, 356, 724.5] }), hl = piece(s, 'homeL', 0, { b: [-25.6, 576, 356.4, 724.5] });
-  const room = (h, n, x) => { const i = pic(h, n); Object.assign(i.style, { position: 'absolute', left: x, top: '6.09%', width: '62%', height: '45.8%', opacity: 0, transition: 'opacity .9s' }); return i }, rl = room(hl, 'roomL', '24%'), rr = room(hr, 'roomR', '14.4%');
-  const plant = piece(s, 'plant', 4, { b: [34, 488, 96, 123], pop: false }), tank = piece(s, 'tank', 4, { b: [566, 478, 172, 136], pop: false }), wet = piece(s, 'splash', 70, { b: [430, 470, 150, 206], pop: false }); wet.classList.add('wait'); wet.img.style.scale = '-1 1';
-  const R = rope(lay(s, 60), 24, 640, 1500), CL = { x: 219, y: 775 }, CR = { x: 566, y: 779 };
-  const her = mini(s, 'her-sit', 262, 604, 172, 34, 'sit'), him = mini(s, 'him-sit', 478, 606, 176, 34, 'sit'); her.says = ['Phone rakhein, kal milte hein.', 'Aaj neend kis ko aati hai!', 'Hehe!']; him.says = ['Hello? Awaz aa rahi hai?', 'Dil bohat tez chal raha hai.', 'Aik dafa aur. Qubool hai!'];
-  const HERE = { x: 158, y: 700 }, HERS = { x: 588, y: 690 };
-  hit(s, 60, 620, 221, 330, 'Her room', () => { rl.style.opacity = 1; bub(['Mehndi ka rang gehra aaya hai!', 'Jora aik dafa phir dekh loon?', 'Teen alarm laga liye.'][HERE.k = ((HERE.k ?? -1) + 1) % 3], HERE) }, 20);
-  hit(s, 477, 620, 221, 330, 'His room', () => { rr.style.opacity = 1; bub(['Sherwani teen dafa pehen li.', 'Joote kahan rakhe thay?', 'Saat alarm laga liye.'][HERS.k = ((HERS.k ?? -1) + 1) % 3], HERS) }, 20);
-  hit(s, 566, 470, 172, 140, 'The water tank', b => {
-    play('splash', 1, 1, .25); if (!RM) tank.animate([0, -4, 4, -3, 3, 0].map(r => ({ transform: `rotate(${r}deg)` })), 420);
-    wet.classList.remove('wait'); go3(wet, [{ transform: 'translateY(-6em) scale(.3)', opacity: 0 }, { transform: 'translateY(2em) scale(1.05)', opacity: 1, offset: .35 }, { transform: 'translateY(16em) scale(1,1.3)', opacity: 0 }], { duration: 1000, delay: 160, easing: 'ease-in', fill: 'both' });
-    const w = [him.name, him.x, him.y, him.a]; if (w[0] === 'him-tears') return; later(480, () => seat(him, 'him-tears', 470, 612, 'foot')); later(900, () => bub('Motor band karo!', { x: 250, y: 1000 }, 2600)); later(3600, () => { if (him.name === 'him-tears') seat(him, ...w) }); egg('tank', b)
-  }, 40);
-  let done = 0;
-  const talk = () => {
-    [[350, HERS, 'Qubool hai, qubool hai, qubool hai!'], [2000, HERE, 'Abhe se?'], [3600, HERS, 'Practice ker raha hun.'], [5500, HERE, 'Kal bhool mat jana!']].forEach(([d, w, x]) => later(d, () => { R.pluck(w === HERE ? 10 : -10); play('twang', .28, w === HERE ? 1.5 : 1.1); bub(x, w, 1700) }));
-    later(5500, () => seat(her, 'her-laugh', 262, 604, 'sit'));
-    ['11:56', '11:57', '11:58', '11:59', '12:00'].forEach((x, i) => later(7000 + i * 240, () => { clk.textContent = x + (i < 4 ? ' pm' : ''); play('tick', .7, 1 + i * .04) }));
-    later(8350, () => { play('tear', 1); play('qubool', .8); setMix({ duff1: .85, duff2: .3, night: .5 }); go3(page, [{ transform: 'none' }, { transform: 'rotate(16deg) translate(2em,3em)', offset: .35 }, { transform: 'translate(-24em,110em) rotate(-130deg)' }], { duration: 1500, easing: 'ease-in', fill: 'forwards' }); petals(24, 378, 260); live.textContent = 'It is 3 January.' });
-    later(9050, () => { seat(him, 'him-jump', 478, 610, 'foot'); bub('Kal nahi. AAJ hai!', him, 1700); boing(him) });
-    later(10700, () => { seat(her, 'her-sign', 236, 614, 'foot'); if (!her.sg) { her.sg = el('div', 'sign', her.sw); her.sg.textContent = 'Bas teen dafa!' } her.sg.hidden = false; boing(her) });
-    later(12100, () => { seat(him, 'him-faint', 500, 612, 'foot'); if (!RM) him.sw.animate([{ transform: 'rotate(30deg)' }, { transform: 'rotate(-14deg)', offset: .6 }, { transform: 'none' }], 520); play('pop4', 1, .7) });
-    later(12600, () => { page.style.visibility = 'hidden'; go3(cal, [{ transform: 'none' }, { transform: 'translateY(-50em)' }], { duration: 700, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }); clk.textContent = '' });
-    later(13100, () => { st.classList.remove('wait'); play('pencil', .8); live.textContent = 'Muhammad Awab Tahir and Aiman Naveed. Two homes, one thread.'; if (!RM) [...st.children].forEach((c, k) => c.animate([{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -5% -20% 0)' }], { duration: 800, delay: k * 760, fill: 'backwards', easing: 'linear' })) });
-    later(15000, () => next('Bring the morning'));
-  };
-  const tight = () => { if (done || busy) return; done = 1; cue.hidden = true; R.hold = -1; rl.style.opacity = rr.style.opacity = 1; play('zip', .9, 1.1); const a = R.len; R.g = 220; anim(380, u => R.len = mixn(a, 346, ease(u))).then(() => { play('twang', 1); R.pluck(26) }); talk() };
-  const area = hit(s, 150, 700, 470, 420, 'The thread between two cups', () => {}, 100); area.style.touchAction = 'none'; let d0 = null;
-  area.onpointerdown = e => { const q = pt(e), [i, m] = R.near(q); if (m > 90 || i < 2 || i > 21) return; area.setPointerCapture(e.pointerId); R.hold = i; R.h = d0 = q; play('tick', .5) };
-  area.onpointermove = e => { if (R.hold > 0) { R.h = pt(e); if (!done && Math.hypot(R.h.x - d0.x, R.h.y - d0.y) > 90) tight() } };
-  area.onpointerup = area.onpointercancel = () => { if (R.hold > 0) { R.hold = -1; if (done) play('twang', .6, rnd(.9, 1.2)); else tight() } };
-  s.tick = (t, dt) => R.step(dt);
-  s.ready = () => {
-    done = 0; smile = false; for (const n of [moon, page, cal, wet, ...eyes]) n.getAnimations().forEach(a => a.cancel()); eyes.forEach(e => e.classList.add('wait')); st.classList.add('wait'); wet.classList.add('wait'); clk.textContent = '11:55 pm'; page.style.visibility = ''; rl.style.opacity = rr.style.opacity = 0; if (her.sg) her.sg.hidden = true;
-    seat(her, 'her-sit', 262, 604, 'sit'); seat(him, 'him-sit', 478, 606, 'sit'); R.len = 640; R.g = 1500; R.lay(Array.from({ length: 24 }, (_, i) => { const u = i / 23; return { x: mixn(CL.x, CR.x, u), y: mixn(CL.y, CR.y, u) + 240 * Math.sin(Math.PI * u) } }));
-  };
-  s.enter = () => { setMix({ duff1: .4, night: .7 }); later(500, () => { rr.style.opacity = 1; play('lamp2', .8) }); later(1200, () => { rl.style.opacity = 1; play('lamp1', .8) }); live.textContent = 'The night before the nikkah. Neither of them can sleep.'; later(700, () => { if (!done) say('Pull the thread tight', tight) }) };
-}
 /* ---------- 2. garden ---------- */
 {
   const s = mk(); scenes.push(s);
   piece(s, 'garden-far', -280, { grow: 1.1, pop: false }); piece(s, 'g-him', -10, { pop: false }); const link = rope(lay(s, 2), 14, 205, 900); piece(s, 'g-her', 14, { pop: false }); piece(s, 'g-blL', 80, { pop: false }); piece(s, 'g-blR', 80, { pop: false });
-  const t = tag(s, 158, 172, 440, '<span class="s" style="margin:0 0 .3em">invite you to their nikkah</span><span class="t">Sunday<br>3 January 2027</span>');
+  const t = tag(s, 158, 172, 440, '<span class="s" style="margin:0 0 .3em">invite you to their daughter\'s nikkah</span><span class="t">Sunday<br>3 January 2027</span>');
   const lie = mini(s, 'him-lie', 150, 1318, 128, 110, 'foot', false), swing = mini(s, 'her-swing', 636, 392, 216, 100, 'hang', false); for (const x of [.215, .735]) el('i', 'line', swing.sw).style.left = x * 100 + '%'; swing.says = ['Aur tez!', 'Yeh jhoola mera hai.', 'Hehe!']; lie.says = ['Kitni pyari hein.', 'Phool achay hein. Main bhi.', 'Subah ho gayi?'];
   const cv = el('canvas', 'wait', s), wipe = spr(fx, .46), lead = cord(fx, 1.1), PATH = 'M118 1226C420 1290 700 1110 560 930S60 850 150 640S640 610 600 430S470 250 378 236'; wipe.style.visibility = 'hidden'; cv.style.transform = 'translateZ(14em) scale(.8923)';
   const fly = box(el('button', 'pz mi', lay(s, 116)), 0, 0, 112, 87); fly.setAttribute('aria-label', 'A yellow butterfly'); fly.sw = el('div', 'sw', fly); fly.img = pic(fly.sw, 'butter'); let caught = 0, fx0 = { x: 120, y: 520 };
   fly.onclick = () => { if (caught) return; caught = 1; egg('fly', fly); later(700, () => { bub('Achoo!', lie); play('pop3', .8, 1.4); caught = 2; if (!RM) lie.sw.animate([{ transform: 'none' }, { transform: 'translateY(-3em) rotate(8deg)' }, { transform: 'none' }], 300) }) };
-  let g, W, H, cells, done, last;
+  let g, W, H, cells, done, last, on = false;
   const fog = () => {
     W = cv.width = stage.clientWidth; H = cv.height = stage.clientHeight; Object.assign(cv.style, { inset: 'auto', width: W + 'px', height: H + 'px', left: `calc(50% - ${W / 2}px)`, top: `calc(50% - ${H / 2}px)` }); g = cv.getContext('2d'); g.globalCompositeOperation = 'source-over';
     const b = g.createLinearGradient(0, 0, 0, H); b.addColorStop(0, '#dfe6ea'); b.addColorStop(.55, '#eeeae0'); b.addColorStop(1, '#e4ddd2'); g.fillStyle = b; g.fillRect(0, 0, W, H);
     for (let i = 0; i < 46; i++) { const x = rnd(0, W), y = rnd(0, H), r = rnd(60, 190), q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, i % 3 ? '#ffffff55' : '#b9c6cf40'); q.addColorStop(1, '#ffffff00'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r) }
-    g.globalCompositeOperation = 'destination-out'; cells = new Set; done = false; last = null;
+    g.globalCompositeOperation = 'destination-out'; cells = new Set; done = false; on = false; last = null;
   };
   const cloth = (x, y) => { const m = M['her-wipe'], h = m[1] * .46, w = m[0] * .46; wipe.set('her-wipe', x / U + V.x0 - w * .3, y / U + V.y0 + h * .84 - 9) };
   const at = (x, y) => {
+    if (done || !on) return;
     const R = Math.max(48, W * .14), dot = (u, v) => { const q = g.createRadialGradient(u, v, R * .35, u, v, R); q.addColorStop(0, '#000'); q.addColorStop(1, '#0000'); g.fillStyle = q; g.fillRect(u - R, v - R, 2 * R, 2 * R); const c = W / 9; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const cx = Math.floor(u / c) + i, cy = Math.floor(v / c) + j; if (cx >= 0 && cx < 9 && cy >= 0 && cy < H / c && Math.hypot((cx + .5) * c - u, (cy + .5) * c - v) < R * .9) cells.add(cx + cy * 9) } };
     if (last) { const d = Math.hypot(x - last[0], y - last[1]), n = Math.ceil(d / (R * .3)); for (let i = 1; i <= n; i++) dot(last[0] + (x - last[0]) * i / n, last[1] + (y - last[1]) * i / n) } else dot(x, y);
     last = [x, y]; cloth(x, y); if (cells.size > 9 * (H / (W / 9)) * .38) clear();
@@ -552,21 +503,21 @@ const egg = (id, t) => {
   const clear = () => {
     if (done) return; done = true; level('rub', 0, .1); hush(); cv.style.transition = 'opacity 1s'; cv.style.opacity = 0; wipe.style.visibility = 'hidden'; cue.hidden = true; setMix({ duff2: .9, birds: .6 }); lead.d('');
     later(1000, () => cv.classList.add('wait')); later(500, () => { petals(26, 378, 600); fly.classList.remove('wait'); for (const m of [lie, swing]) { m.classList.remove('wait'); boing(m) } });
-    later(1100, () => { drop(t); live.textContent = 'You are invited to their nikkah. Sunday, 3 January 2027.' }); later(1600, () => { link.pluck(-16); play('twang', .4, 1.2) }); later(2600, () => next('Walk with them'));
+    later(1100, () => { drop(t); live.textContent = 'Abdul Naveed and Noreen Naveed invite you to their daughter\'s nikkah. Sunday, 3 January 2027.' }); later(1600, () => { link.pluck(-16); play('twang', .4, 1.2) }); later(2600, () => next('Walk with them'));
   };
   const auto = async () => { if (done) return; cue.hidden = true; level('rub', .6, .2); last = null; const me = gen, Q = along(lead, PATH, 64); for (let k = 0; k < 2 && !done; k++) for (const q of Q) { if (done || me !== gen) return; at((q.x + k * 90 - V.x0) * U, (q.y + k * 60 - V.y0) * U); await wait(26) } };
   const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
   let down = false;
-  cv.onpointerdown = e => { if (done) return; down = true; last = null; cv.setPointerCapture(e.pointerId); at(...xy(e)); level('rub', .7, .1) };
-  cv.onpointermove = e => { if (down || e.pointerType === 'mouse') { if (!down) last = last || xy(e); at(...xy(e)); if (!done) { level('rub', .7, .1); clearTimeout(cv.q); cv.q = setTimeout(() => level('rub', 0, .3), 160) } } };
+  cv.onpointerdown = e => { if (done) return; down = true; last = null; cv.setPointerCapture(e.pointerId); at(...xy(e)); if (on) level('rub', .7, .1) };
+  cv.onpointermove = e => { if (down || e.pointerType === 'mouse') { if (!down) last = last || xy(e); at(...xy(e)); if (on && !done) { level('rub', .7, .1); clearTimeout(cv.q); cv.q = setTimeout(() => level('rub', 0, .3), 160) } } };
   cv.onpointerup = cv.onpointercancel = () => { down = false; level('rub', 0, .3) };
   s.tick = (ts, dt) => {
     link.step(dt); if (fly.classList.contains('wait')) return; const T = caught === 1 ? { x: 168, y: 1236 } : caught === 2 ? { x: 900, y: 200 } : { x: 385 + 215 * Math.sin(ts / 1900), y: 520 + 150 * Math.sin(ts / 1300 + 1) }; const k = caught ? .09 : .04;
     fx0.x += (T.x - fx0.x) * k; fx0.y += (T.y - fx0.y) * k; fly.style.transform = `translate(${f1(fx0.x - 56) / 10}em,${f1(fx0.y - 43) / 10}em) rotate(${f1(Math.sin(ts / 400) * 12)}deg)`; fly.sw.style.transform = `scaleX(${f1((.55 + .45 * Math.abs(Math.sin(ts / 95))) * 10) / 10})`;
   };
   s.ready = () => { fog(); caught = 0; cv.style.transition = ''; cv.style.opacity = 1; cv.classList.remove('wait'); for (const m of [t, lie, swing, fly]) m.classList.add('wait'); link.lay([{ x: 292, y: 962 }, { x: 320, y: 1012 }, { x: 352, y: 1020 }, { x: 384, y: 990 }, { x: 405, y: 922 }]) };
-  s.enter = () => { setMix({ duff1: .7, birds: .35 }); wipe.style.visibility = ''; cloth(W * .27, H * .84); say('Follow the thread', auto); if (!RM) { const me = gen; trace(lead, PATH, 1500).then(() => { if (me !== gen || done) lead.d('') }) } else lead.d(PATH); later(500, () => bub('Itni dhund!', wipe)) };
-  s.leave = () => { cv.classList.add('wait'); wipe.style.visibility = 'hidden'; lead.d(''); done = true; level('rub', 0, .1) };
+  s.enter = () => { on = true; setMix({ duff1: .7, birds: .35 }); wipe.style.visibility = ''; cloth(W * .27, H * .84); say('Follow the thread', auto); if (!RM) { const me = gen; trace(lead, PATH, 1500).then(() => { if (me !== gen || done) lead.d('') }) } else lead.d(PATH); later(500, () => bub('Itni dhund!', wipe)) };
+  s.leave = () => { cv.classList.add('wait'); wipe.style.visibility = 'hidden'; lead.d(''); done = true; on = false; level('rub', 0, .1) };
 }
 /* ---------- 3. nikkah ---------- */
 {
@@ -658,13 +609,13 @@ const egg = (id, t) => {
 const scroll = $('#scroll'), sheet = $('#sheet'), veil = $('#veil'), nb = $('#note'); let back, sit = [];
 const openScroll = (end, to) => {
   if (shown) return; shown = true; hush(); back = document.activeElement; scroll.style.visibility = veil.style.visibility = 'visible'; veil.style.opacity = end ? .25 : .55; sheet.scrollTop = 0; play('foldd', .9); play('pop2', .8, 1, .75); hint.textContent = got.size === ids.length ? '' : 'Tap a grey smile for a hint.';
-  $('#x').textContent = cur === 5 ? 'Read the story again' : 'Back to the story'; cue.style.visibility = $('#info').style.visibility = $('#egg').style.visibility = 'hidden'; sit.forEach(n => n.remove());
+  $('#x').textContent = cur === 4 ? 'Read the story again' : 'Back to the story'; cue.style.visibility = $('#info').style.visibility = $('#egg').style.visibility = 'hidden'; sit.forEach(n => n.remove());
   sit = (cur > 3 ? ['both'] : ['him', 'her']).map((w, i, a) => { const n = el('img', 'sitter kick', scroll); n.alt = ''; n.src = `img/${w}-sit.webp`; n.style.transformOrigin = '50% 70%'; if (a.length < 2) Object.assign(n.style, { left: 'calc(50% - 56px)', height: '110px' }); else n.style[i ? 'right' : 'left'] = '16%'; if (i) n.style.animationDelay = '-.7s'; return n });
   if (!RM) { sheet.animate([{ height: '0' }, { height: '104%', offset: .8 }, { height: '100%' }], { duration: 1050, easing: 'cubic-bezier(.3,.6,.3,1)' }); sit.forEach((n, i) => n.animate([{ translate: `${i ? 140 : -140}px -160px`, rotate: i ? '40deg' : '-40deg', opacity: 0 }, { translate: '0 8px', opacity: 1, offset: .75 }, { translate: 'none', rotate: 'none' }], { duration: 620, delay: 620 + i * 260, fill: 'backwards', easing: 'ease-in' })); play('pop3', .6, 1.2, 1.1); play('pop1', .6, 1.3, 1.36) }
   if (to) setTimeout(() => $('#psst').scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 900); scroll.focus({ preventScroll: true });
 };
-const closeScroll = () => { if (!shown) return; shown = false; play('fold', .8); scroll.style.visibility = veil.style.visibility = 'hidden'; veil.style.opacity = 0; cue.style.visibility = $('#info').style.visibility = $('#egg').style.visibility = ''; if (cur === 5) go(0); else back?.focus?.({ preventScroll: true }) };
-$('#info').onclick = () => openScroll(false); $('#egg').onclick = () => openScroll(false, true); $('#x').onclick = closeScroll; veil.onclick = () => cur !== 5 && closeScroll(); $('#win').onclick = prize;
+const closeScroll = () => { if (!shown) return; shown = false; play('fold', .8); scroll.style.visibility = veil.style.visibility = 'hidden'; veil.style.opacity = 0; cue.style.visibility = $('#info').style.visibility = $('#egg').style.visibility = ''; if (cur === 4) go(0); else back?.focus?.({ preventScroll: true }) };
+$('#info').onclick = () => openScroll(false); $('#egg').onclick = () => openScroll(false, true); $('#x').onclick = closeScroll; veil.onclick = () => cur !== 4 && closeScroll(); $('#win').onclick = prize;
 const note = y => { nb.style.visibility = y ? 'visible' : 'hidden'; if (y) { play('fold', .8); play('pencil', .8, 1, .4); if (!RM) nb.firstElementChild.animate([{ transform: 'scale(.3) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1.04)', offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 600 }) } };
 nb.onclick = () => note(false);
 /* a tiny duff band at the end of the scroll: tap to play */
@@ -686,22 +637,8 @@ const TR = {
     play('foldd', .9, .55); play('fold', .5, .5, .5); popIn(s, 950); s.style.transform = ''; go3(s, [{ transform: 'translateZ(-55em)' }, { transform: 'none' }], { duration: 2300, easing: 'cubic-bezier(.35,0,.2,1)' });
     await go3(old, [{ transform: 'none' }, { transform: 'translateZ(92em)' }], { duration: 1800, easing: 'cubic-bezier(.55,0,.6,1)', fill: 'forwards' }).finished; old.wrap.hidden = true; await wait(350);
   },
-  /* he grabs the corner of the night and runs */
-  2: async (old, s) => {
-    const W = stage.clientWidth, H = stage.clientHeight, ox = (old.wrap.offsetWidth - W) / 2, oy = (old.wrap.offsetHeight - H) / 2, bk = el('div', '', stage), sh = el('div', '', stage), him = spr(fx, .5), o = ends(); bk.id = 'peel'; sh.id = 'pshade'; play('foldd', 1, .42); level('slide', .3, .2); setMix({ duff2: .8, birds: .3, slide: .3 });
-    await anim(2700, u => {
-      const e = u ** 1.55, f = e * (W + 150), th = .3 * (1 - e * .8), bx = f + H * Math.tan(th) * .5, tx = f - H * Math.tan(th) * .5, dx = bx - tx, L = dx * dx + H * H, ref = (x, y) => { const k = ((x - tx) * dx + y * H) / L; return [2 * (tx + dx * k) - x, 2 * H * k - y] };
-      const b = ref(0, H), a = ref(0, 0), y0 = tx < 0 ? H * -tx / dx : 0, px = q => q.map(([x, y]) => `${f1(x)}px ${f1(y)}px`).join(','), out = q => q.map(([x, y]) => [x + ox, y + oy]);
-      old.wrap.style.clipPath = `polygon(${px(out(tx < 0 ? [[-ox, -oy], [W + ox, -oy], [W + ox, H + oy], [bx, H + oy], [bx, H], [0, y0], [-ox, y0]] : [[tx, -oy], [W + ox, -oy], [W + ox, H + oy], [bx, H + oy], [bx, H], [tx, 0]]))})`;
-      bk.style.clipPath = `polygon(${px(tx < 0 ? [[0, y0], [bx, H], b] : [[tx, 0], [bx, H], b, a])})`; const ph = Math.atan2(dx, H), m = (tx + bx) / 2 * Math.cos(ph) + H * Math.sin(ph) / 2, w = Math.max(60, b[0] - (tx + bx) / 2), dg = 90 - ph * 57.3; bk.style.background = `linear-gradient(${dg}deg,#1d2b4c ${f1(m - 40)}px,#8f9bb5 ${f1(m + w * .06)}px,#fbf3e3 ${f1(m + w * .2)}px,#eadfc8 ${f1(m + w * .7)}px,#c9bb9d ${f1(m + w)}px)`;
-      sh.style.background = `linear-gradient(${dg}deg,#0b142e00 ${f1(m - 90)}px,#0b142e70 ${f1(m)}px,#0b142e00 ${f1(m + 2)}px)`; const k = Math.floor(performance.now() / 105) % 2; him.set(k ? 'him-run2' : 'him-run1', b[0] / U + V.x0 + 34, Math.min(1318, b[1] / U + V.y0 + 30) - 10 * k, -4); o.once(.12, u, () => bub('Raat khatam!', him, 1500));
-    });
-    bk.remove(); sh.remove(); him.remove(); level('slide', 0, .2);
-    /* and there he goes with the whole night under his arm */
-    const th = spr(fx, .46); anim(1900, u => { th.set('him-thief', mixn(V.x0 + V.w + 130, V.x0 - 160, u), 1010 - 16 * Math.abs(Math.sin(u * 30)), 3, -1) }).then(() => th.remove());
-  },
   /* a walk through the garden, with a ball of thread */
-  3: async (old, s) => {
+  2: async (old, s) => {
     const D = 1500, X1 = 756 + D, GY = 1150, o = ends(); walk.hidden = false; walk.replaceChildren(); const sh = el('div', 'sheet', walk), sig = [[300, 'Nikkah<br>this way'], [960, 'Slow! Dulha<br>crossing']];
     el('div', 'wsky', sh); const far = el('div', 'wfar', sh); el('div', 'wgr', sh); el('div', 'wrow', sh); for (const [x, t] of sig) { const b = el('div', 'wboard', sh); b.style.left = x / 10 + 'em'; b.style.top = '66em'; el('span', '', b).innerHTML = t }
     const c = cord(walk, 1.25), him = spr(walk, .6), ball = spr(walk, .95, 'ctr'), her = spr(walk, .54), f = el('div', 'sheet f', walk), hedge = el('div', 'whedge', f); for (const x of [sh, f]) Object.assign(x.style, { left: '75.6em', width: D / 10 + 'em' });
@@ -715,7 +652,7 @@ const TR = {
     walk.hidden = true; walk.replaceChildren(); hush();
   },
   /* they push the whole stage off the screen */
-  4: async (old, s) => {
+  3: async (old, s) => {
     const e = el('div', 'edge', fx), him = spr(fx, .6), her = spr(fx, .6), o = ends(), K = [[0, 0], [.1, 14], [.25, 170], [.36, 180], [.5, 380], [.6, 392], [1, 960]]; let x0 = 0; popIn(s, 2300); setMix({ duff3: .7, slide: .5 });
     await anim(3900, u => { let i = 1; while (K[i][0] < u) i++; const [a, b] = [K[i - 1], K[i]], X = mixn(a[1], b[1], ease((u - a[0]) / (b[0] - a[0]))), T = performance.now(), mv = X - x0 > .7; x0 = X; level('slide', mv ? .55 : 0, .08); old.style.transform = `translateX(${X / 10}em)`; old.wrap.style.clipPath = `inset(-9em -80em -9em ${f1(X) / 10}em)`; e.style.transform = `translateX(${X / 10}em)`;
       const k = mv ? Math.floor(T / 170) % 2 : 0, sh = mv ? 0 : Math.sin(T / 26) * 1.6; her.set(k ? 'her-push2' : 'her-push', X - 100 + sh, 1296, 0); him.set('him-push', X - 236 + sh, 1300 - (mv ? 6 * Math.abs(Math.sin(T / 150)) : 0), mv ? 2 * Math.sin(T / 150) : 0);
@@ -723,7 +660,7 @@ const TR = {
     e.remove(); him.remove(); her.remove(); hush(); level('slide', 0, .1);
   },
   /* she brings the evening down with her. it lands on him */
-  5: async (old, s) => {
+  4: async (old, s) => {
     s.wrap.style.zIndex = 3; const r = el('div', 'roll', fx), her = spr(fx, .6, 'ctr'), him = spr(fx, .56), o = ends(); fx.append(r); play('roll', .5); setMix({ duff2: .8, night: .3, slide: .25 }); let hit0 = 0;
     await anim(3300, u => { const y = V.y0 - 50 + (V.h + 170) * (u * .55 + ease(u) * .45), T = performance.now(); s.wrap.style.clipPath = `inset(-9em -9em ${f1((1344 - y) / 10)}em -9em)`; r.style.transform = `translateY(${f1(y / 10)}em)`; her.set('her-para', 236 + 46 * Math.sin(T / 520), y - 150, 7 * Math.sin(T / 430));
       if (y > 1090 && !hit0) { hit0 = 1; play('pop4', 1, .6); bub('Uff!', { x: 540, y: 1080 }, 900) } him.set(hit0 ? 'him-faint' : 'him-hungry', 540, 1318 + (hit0 ? Math.max(0, y - 1110) : 0), hit0 ? -14 : 0); o.once(.1, u, () => bub('Pet bhar gaya.', him, 1500)); o.once(.42, u, () => bub('Hato, shaam aa rahi hai!', her, 1500)) });
@@ -731,7 +668,7 @@ const TR = {
   }
 };
 const slide = (old, s, d) => { s.wrap.style.zIndex = 3; play('fold', .9); popIn(s, 420); go3(old.wrap, [{ transform: 'none' }, { transform: `translateX(${-d * 40}%)` }], { duration: 560, easing: 'cubic-bezier(.4,0,.2,1)' }); return go3(s.wrap, [{ transform: `translateX(${d * 104}%)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,.7,.3,1)' }).finished.catch(() => {}) };
-const BG = ['#efe6d3', '#1d3f70', '#eee6d6', '#f3ead8', '#f8ecd2', '#3a2a44'];
+const BG = ['#efe6d3', '#eee6d6', '#f3ead8', '#f8ecd2', '#3a2a44'];
 const go = async n => {
   if (busy || n === cur || !scenes[n]) return; busy = true; gen++; rate = 1; cue.hidden = true; hush(); const old = scenes[cur], s = scenes[n], step = old && n === cur + 1 && !RM;
   if (shown && n !== 0) closeScroll(); const all = loadPics(s.first ? s.first.book : s); await Promise.race([all, wait(7000)]); all.then(() => { if (s.first) loadPics(s); if (scenes[n + 1]) loadPics(scenes[n + 1]) });
@@ -743,8 +680,8 @@ const go = async n => {
   stage.style.background = BG[n]; cur = n; busy = false; rate = 1; s.enter(); if (go.key) cue.focus({ preventScroll: true });
 };
 stage.addEventListener('pointerdown', () => { if (busy) rate = 2.4 }, { passive: true });
-const dots = scenes.map((_, i) => { const b = el('button', '', $('#dots')); b.setAttribute('aria-label', `Page ${i + 1} of 6, ${CHAPTERS[i]}`); b.onclick = () => go(i); return b });
-addEventListener('keydown', e => { go.key = true; if (e.key === 'Escape') { if (dlg.open) return shut(); note(false); if (shown && cur !== 5) closeScroll() } if (shown || dlg.open) return; if (e.key === 'ArrowRight') go(Math.min(5, cur + 1)); if (e.key === 'ArrowLeft') go(Math.max(0, cur - 1)) });
+const dots = scenes.map((_, i) => { const b = el('button', '', $('#dots')); b.setAttribute('aria-label', `Page ${i + 1} of 5, ${CHAPTERS[i]}`); b.onclick = () => go(i); return b });
+addEventListener('keydown', e => { go.key = true; if (e.key === 'Escape') { if (dlg.open) return shut(); note(false); if (shown && cur !== 4) closeScroll() } if (shown || dlg.open) return; if (e.key === 'ArrowRight') go(Math.min(4, cur + 1)); if (e.key === 'ArrowLeft') go(Math.max(0, cur - 1)) });
 addEventListener('pointerdown', () => go.key = false);
 
 /* every frame: the page on screen moves, and the whole book leans with the finger */
