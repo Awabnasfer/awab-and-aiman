@@ -126,6 +126,7 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
 .fl.r{transform-origin:100% 50%}.fl.r i{clip-path:polygon(100% 0,100% 100%,50% 49%)}.fl.r u{transform:rotateY(180deg);clip-path:polygon(0 0,0 100%,50% 49%)}
 .gtag{transform:rotate(7deg);transform-origin:50% 8%}
 .gtag p{position:absolute;inset:23% 9% 8%;text-align:center;display:grid;align-content:center;font:400 max(2.5em,13px)/1.22 Ale,sans-serif}
+.gtag small{font-size:.86em;line-height:1.15;color:var(--rose)}.gtag p{white-space:nowrap;inset:21% 5% 7%!important}
 .gtag b{font:400 1.3em/1.2 Ruqaa,Georgia,serif;color:var(--rose);white-space:nowrap}
 .bear{pointer-events:auto;cursor:grab;touch-action:none;transform-origin:50% 12%}
 .bear::after{content:"";position:absolute;inset:-30%}
@@ -428,7 +429,7 @@ const egg = (id, t) => {
   const pc = box(el('div', 'parcel', lay(A, 0)), 118, 380, 520, 520), TURN = { b: 'rotateX(-180deg)', l: 'rotateY(-180deg)', r: 'rotateY(180deg)', t: 'rotateX(180deg)' }, F = {}; el('div', 'in', pc);
   for (const k in TURN) { F[k] = el('div', 'fl ' + k, pc); el('i', '', F[k]); el('u', '', F[k]) }
   const tie = cord(lay(A, 5)), knot = u => tie.d(u >= 1 ? '' : `M378 ${f1(384 + 513 * u)}V897M${f1(122 + 513 * u)} 640H635`);
-  const gt = box(el('div', 'pz gtag', lay(A, 8)), 436, 646, 200, 298); gt.img = pic(gt, 'gtag'); el('p', '', gt).innerHTML = '<b>For you</b>from Abdul<br>&amp; Noreen<br>Naveed';
+  const gt = box(el('div', 'pz gtag', lay(A, 8)), 414, 640, 256, 381); gt.img = pic(gt, 'gtag'); el('p', '', gt).innerHTML = '<b>For you</b><small>from</small>Abdul Naveed<small>and</small>Noreen Naveed';
   const bow = piece(A, 'bow', 12, { b: [260, 594, 236, 198], pop: false }); bow.style.transformOrigin = '50% 23%';
   const R = rope(lay(A, 16), 14, 360, 0), CURVE = [[378, 648], [386, 700], [372, 752], [334, 800], [286, 842], [236, 884], [206, 926], [192, 962]].map(([x, y]) => ({ x, y }));
   const him = mini(A, 'him-tangle', 566, 128, 290, 60, 'hang'), her = mini(A, 'her-laugh', 238, 392, 225, 40, 'sit'); el('i', 'line', him.sw).style.left = '49%'; him.says = ['Koi madad karo!', 'Neeche utaro!', 'Yeh plan ka hissa tha.']; her.says = ['Gift pack karna tha, khud ko nahi!', 'Hahaha!', 'Dhaaga kheencho!'];
