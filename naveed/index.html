@@ -531,7 +531,9 @@ const egg = (id, t) => {
   const put = (n, y) => { n.y0 = y; n.style.transform = `translateY(${f1(y - 330) / 10}em)` };
   const heart = piece(s, 'knot', 122, { b: [288, 100, 180, 136], pop: false }); heart.classList.add('wait');
   const t = tag(s, 206, 262, 344, `<span class="t">12 noon</span><span class="s">Grand Jamia Masjid<br>Bahria Town, Lahore</span><a href="${MAPS.mosque}" target="_blank" rel="noopener">Open map</a>`, 128);
-  const both = mini(s, 'both-wave', 128, 1318, 176, 122, 'foot', false); both.says = ['Ab haath pakar sakte hein!', 'Alhamdulillah!', 'Dua mein yaad rakhna.'];
+  const dh = mini(s, 'him-duffA', 600, 1322, 176, 134, 'foot', false), dr = mini(s, 'her-duffA', 156, 1322, 168, 122, 'foot', false); dh.says = ['Alhamdulillah, nikkah ho gaya!', 'Khair Mubarak!', 'Dua mein yaad rakhna.']; dr.says = ['Alhamdulillah!', 'Dua mein yaad rakhna.', 'Khair Mubarak!'];
+  /* they play the duff together, each on their own side */
+  const beat = () => { const g = gen; let k = 0; const hit1 = () => { if (g !== gen || k > 9) return; k++; seat(dh, k % 2 ? 'him-duffB' : 'him-duffA'); seat(dr, k % 2 ? 'her-duffA' : 'her-duffB'); later(300, hit1) }; if (!RM) hit1() };
   hit(s, 330, 840, 124, 118, 'A bag of nikkah sweets', b => {
     play('zip', .6, 1.5); play('roll', .8, 1.1, .2); rain(['date1', 'sugar1', 'date2', 'sugar2'], 38, 23, 34); egg('rain', b);
     if (RM) return; const a = spr(fx, .5), z = spr(fx, .5), me = gen; bub('Chhuaray! Mera wala!', { x: 250, y: 1090 }, 2000); anim(2300, u => { const f = Math.floor(u * 20) % 2; a.set(u > .72 ? 'him-trip' : f ? 'him-run2' : 'him-run1', mixn(V.x0 - 120, 560, Math.min(1, u * 1.35)), 1180 - 40 * Math.abs(Math.sin(u * 38)), u > .72 ? 20 : 0); z.set('her-catch', mixn(V.x0 + V.w + 120, 470, ease(Math.min(1, u * 1.5))), 1190 - 60 * Math.abs(Math.sin(u * 22))) }).then(() => wait(700)).then(() => { a.remove(); z.remove() })
@@ -547,10 +549,10 @@ const egg = (id, t) => {
     str.forEach((x, i) => { const d = i < 2 ? 1 : i > 2 ? -1 : (i % 2 ? 1 : -1); go3(x, [{ transform: 'none' }, { transform: `translateX(${-d * (12 + 5 * Math.abs(i - 2))}em) rotate(${d * 9}deg)`, offset: .6 }, { transform: `translateX(${-d * (13 + 5 * Math.abs(i - 2))}em) rotate(${d * 3}deg)` }], { duration: 1700, delay: 250, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }) });
     later(700, () => { K.y = 176; draw(true); heart.classList.remove('wait'); boing(heart); play('twang', 1, 1.3); for (const m of [her, him]) go3(m, [{ transform: m.style.transform }, { transform: 'translateY(150em) rotate(70deg)' }], { duration: 800, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }); her.y0 = him.y0 = -40; draw(true) });
     later(1300, () => petals(34, 378, 520, 460)); later(1700, () => { drop(t); live.textContent = 'Nikkah at 12 noon, Grand Jamia Masjid, Bahria Town, Lahore.' });
-    later(2100, () => { both.classList.remove('wait'); boing(both) }); later(2600, () => bub(both.says[0], both, 3200)); later(4000, () => next('Chalo, lunch!'));
+    later(2100, () => { for (const m of [dh, dr]) { m.classList.remove('wait'); boing(m) } beat() }); later(2600, () => bub(dh.says[0], dh, 3200)); later(4000, () => next('Chalo, lunch!'));
   };
   hit(s, 110, 560, 540, 270, 'Say qubool hai', yes, 64);
-  s.ready = () => { n = 0; for (const m of [t, heart, both]) m.classList.add('wait'); for (const x of [...str, her, him]) x.getAnimations().forEach(y => y.cancel()); K.y = 330; K.r = 92; put(her, 330); put(him, 330); draw() };
+  s.ready = () => { n = 0; for (const m of [t, heart, dh, dr]) m.classList.add('wait'); seat(dh, 'him-duffA'); seat(dr, 'her-duffA'); for (const x of [...str, her, him]) x.getAnimations().forEach(y => y.cancel()); K.y = 330; K.r = 92; put(her, 330); put(him, 330); draw() };
   s.enter = () => { setMix({ duff2: .8, birds: .4 }); say('Qubool hai (1 of 3)', yes) };
 }
 /* ---------- 4. the ride ---------- */
