@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guest links</title>
+<link rel="icon" href="../img/gummy.webp">
+<style>
+@font-face{font-family:Ruqaa;src:url(../font/ruqaa.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ale;src:url(../font/ale.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ale;font-weight:700;src:url(../font/ale-b.woff2) format("woff2");font-display:swap}
+:root{--ink:#3c1d2b;--rose:#a51c52;--line:#b98a45}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#f6ead6 url(../img/lining.webp) center/420px;color:var(--ink);font:17px/1.45 Ale,sans-serif;padding:20px 14px 40px}
+main{max-width:460px;margin:auto;background:#fdf7eb;border:1px solid var(--line);border-radius:14px;padding:22px 18px 24px;box-shadow:0 12px 34px #3c1d2b33;display:grid;gap:16px}
+h1{font:400 28px/1.15 Ruqaa,Georgia,serif;color:var(--rose)}
+label{display:grid;gap:6px;font-weight:700}
+input,textarea{font:400 17px/1.4 Ale,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #cdb08a;border-radius:10px;padding:12px;width:100%}
+textarea{min-height:132px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a51c5266;outline-offset:2px}
+#link{font-size:15px;overflow-wrap:anywhere;background:#f4e6ce;border-radius:10px;padding:10px 12px}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b>*{font:700 17px/1.2 Ale,sans-serif;min-height:50px;border-radius:25px;border:1.5px solid var(--rose);background:#fdf7eb;color:var(--rose);display:grid;place-items:center;text-decoration:none;text-align:center;cursor:pointer;padding:6px 10px}
+.b .p{grid-column:1/-1;background:var(--rose);color:#fff}
+.off{opacity:.45;pointer-events:none}
+h2{font:400 21px/1.2 Ruqaa,Georgia,serif}
+ul{list-style:none;padding:0;display:grid}
+li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #b98a4555;min-height:48px;overflow-wrap:anywhere}
+li button{font:700 15px Ale,sans-serif;color:var(--rose);background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;white-space:nowrap}
+p.s{font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite each guest by name</h1>
+  <label>Guest's name<input id="n" autocomplete="off" maxlength="40" placeholder="Ali Bhai"></label>
+  <label>WhatsApp message<textarea id="m"></textarea></label>
+  <p id="link">Type a name to make the link.</p>
+  <div class="b off" id="b"><a class="p" id="w" target="_blank" rel="noopener">Send on WhatsApp</a><button id="c">Copy message</button><a id="o" target="_blank" rel="noopener">See the invite</a></div>
+  <section id="done" hidden><h2>Already made</h2><ul id="l"></ul><p class="s">This list is saved only on this phone.</p></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), BASE = new URL('../', location.href).href, KEY = 'nikkah-guests';
+const FIRST = 'Assalam o Alaikum {name}!\n3 January ko mera nikkah hai, aap ne zaroor aana hai.\nYeh aap ka invitation hai:';
+let list = [], own = FIRST; try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); own = localStorage.getItem(KEY + '-msg') || FIRST } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(KEY + '-msg', own) } catch (e) {} };
+const clean = () => $('#n').value.replace(/[-_+<>&"]+/g, ' ').replace(/\s+/g, ' ').trim();
+const url = n => BASE + '#' + encodeURIComponent(n.replace(/ /g, '-')).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27').replace(/\.$/, '%2E');
+const text = n => $('#m').value.trim() + '\n' + url(n);
+const draw = fresh => { const n = clean(); if (fresh) $('#m').value = own.replace(/\{name\}/g, n || '...'); $('#b').classList.toggle('off', !n); $('#link').textContent = n ? url(n) : 'Type a name to make the link.'; if (n) { $('#w').href = 'https://wa.me/?text=' + encodeURIComponent(text(n)); $('#o').href = url(n) } else { $('#w').removeAttribute('href'); $('#o').removeAttribute('href') } };
+const rows = () => { $('#done').hidden = !list.length; $('#l').replaceChildren(...list.map(n => { const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button'); s.textContent = n; b.textContent = 'Open again'; b.onclick = () => { $('#n').value = n; draw(true); scrollTo({ top: 0, behavior: 'smooth' }) }; li.append(s, b); return li })) };
+const keep = () => { const n = clean(); if (!n) return; list = [n, ...list.filter(x => x !== n)]; save(); rows() };
+$('#n').oninput = () => draw(true);
+$('#m').oninput = () => { const n = clean(); if (n) { own = $('#m').value.split(n).join('{name}'); save() } draw(false) };
+$('#w').onclick = keep;
+$('#c').onclick = async () => { const n = clean(); if (!n) return; try { await navigator.clipboard.writeText(text(n)) } catch (e) { const t = document.createElement('textarea'); t.value = text(n); document.body.append(t); t.select(); document.execCommand('copy'); t.remove() } keep(); $('#c').textContent = 'Copied'; setTimeout(() => $('#c').textContent = 'Copy message', 1500) };
+draw(true); rows();
+</script>
+</body>
+</html>
