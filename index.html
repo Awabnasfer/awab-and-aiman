@@ -5,12 +5,12 @@
 <title>Awab and Aiman's nikkah</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="You are invited. Sunday, 3 January 2027. Pull the thread to open.">
+<meta name="description" content="Mr. and Mrs. Tahir invite you to their son's nikkah. Sunday, 3 January 2027.">
 <meta property="og:title" content="Awab and Aiman's nikkah">
-<meta property="og:description" content="You are invited. Sunday, 3 January 2027. Pull the thread to open.">
+<meta property="og:description" content="Mr. and Mrs. Tahir invite you to their son's nikkah. Sunday, 3 January 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://awabnasfer.github.io/awab-and-aiman/">
-<meta property="og:image" content="https://awabnasfer.github.io/awab-and-aiman/preview.jpg">
+<meta property="og:image" content="https://awabnasfer.github.io/awab-and-aiman/preview-tahir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,6 +76,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #sheet{position:absolute;inset:0 4% auto;height:100%;background:#fbf3e3 url(img/paper.webp) center/100% 100%;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b98a45 transparent;box-shadow:0 14px 34px #0006;user-select:text;-webkit-user-select:text}
 #in{padding:30px 14.5% 26px;text-align:center;display:grid;gap:12px}
 #in h1{font-size:27px;text-wrap:balance}
+#line{text-wrap:balance}#pair{font:400 19px/1.35 Ruqaa,Georgia,serif;color:var(--ink)}#dear{font:400 21px/1.3 Ruqaa,Georgia,serif;color:var(--rose);overflow-wrap:anywhere;text-wrap:balance}
 #in h1 span{display:block;font-size:20px;color:var(--rose);line-height:1.5}
 .bis{font:22px/1.7 RuqaaAr,serif;color:var(--rose)}
 #in .d{font:400 clamp(18px,5.3vw,21px)/1.2 Ruqaa,Georgia,serif}
@@ -124,7 +125,8 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
 .fl.r{transform-origin:100% 50%}.fl.r i{clip-path:polygon(100% 0,100% 100%,50% 49%)}.fl.r u{transform:rotateY(180deg);clip-path:polygon(0 0,0 100%,50% 49%)}
 .gtag{transform:rotate(7deg);transform-origin:50% 8%}
 .gtag p{position:absolute;inset:23% 9% 8%;text-align:center;display:grid;align-content:center;font:400 max(2.5em,13px)/1.22 Ale,sans-serif}
-.gtag b{font:400 1.3em/1.2 Ruqaa,Georgia,serif;color:var(--rose);white-space:nowrap}
+.gtag small{font-size:.86em;line-height:1.15;color:var(--rose)}.gtag p{inset:20% 7% 7%!important}
+.gtag b{font:400 1.3em/1.1 Ruqaa,Georgia,serif;color:var(--rose);text-wrap:balance;overflow-wrap:anywhere;padding:.05em 0}
 .bear{pointer-events:auto;cursor:grab;touch-action:none;transform-origin:50% 12%}
 .bear::after{content:"";position:absolute;inset:-30%}
 .line{position:absolute;bottom:97%;height:70em;width:.42em;background:repeating-linear-gradient(118deg,#cf9a37 0 .34em,#8a5f22 .34em .42em,#ffe9a8 .42em .6em)}
@@ -199,8 +201,10 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
     <img class="rod" src="img/rod.webp" alt="">
     <div id="sheet"><div id="in">
       <p class="bis" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
-      <h1>Muhammad Awab Tahir <span>and</span> Aiman Naveed</h1>
-      <p id="line">invite you to their nikkah</p>
+      <p id="dear" hidden></p>
+      <h1>Mr. and Mrs. Tahir</h1>
+      <p id="line">invite you to their son's nikkah</p>
+      <p id="pair">Muhammad Awab Tahir<br><span style="color:var(--rose);font-size:.85em">and</span><br>Aiman Naveed</p>
       <p class="d">Sunday, 3 January 2027</p>
       <div class="perch" aria-hidden="true"></div>
       <div class="ev"><b>12 noon</b><h2>Nikkah</h2><p>Grand Jamia Masjid, Bahria Town, Lahore</p><a class="go" data-map="mosque" target="_blank" rel="noopener">Open map</a></div>
@@ -221,6 +225,9 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
 </main>
 <script>
 {
+/* ---------- the guest's own name, from the end of the link: .../awab-and-aiman/#Ali-Bhai ---------- */
+const GUEST = (() => { let g = location.hash.slice(1); try { g = decodeURIComponent(g) } catch (e) {} return g.replace(/[-_+]+/g, ' ').replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) })();
+addEventListener('hashchange', () => location.reload());
 /* ---------- things you may want to change ---------- */
 const DAY = [2027, 1, 3];                       // year, month, day (Lahore time)
 const MAPS = {
@@ -427,7 +434,7 @@ const egg = (id, t) => {
   const pc = box(el('div', 'parcel', lay(A, 0)), 118, 380, 520, 520), TURN = { b: 'rotateX(-180deg)', l: 'rotateY(-180deg)', r: 'rotateY(180deg)', t: 'rotateX(180deg)' }, F = {}; el('div', 'in', pc);
   for (const k in TURN) { F[k] = el('div', 'fl ' + k, pc); el('i', '', F[k]); el('u', '', F[k]) }
   const tie = cord(lay(A, 5)), knot = u => tie.d(u >= 1 ? '' : `M378 ${f1(384 + 513 * u)}V897M${f1(122 + 513 * u)} 640H635`);
-  const gt = box(el('div', 'pz gtag', lay(A, 8)), 436, 646, 200, 298); gt.img = pic(gt, 'gtag'); el('p', '', gt).innerHTML = '<b>For you</b>from Awab<br>&amp; Aiman';
+  const gt = box(el('div', 'pz gtag', lay(A, 8)), 414, 640, 256, 381); gt.img = pic(gt, 'gtag'); el('p', '', gt).innerHTML = (GUEST ? `<small>For</small><b style="font-size:${GUEST.length > 26 ? .78 : GUEST.length > 18 ? .92 : GUEST.length > 13 ? 1.05 : 1.3}em">${GUEST}</b>` : '<b>For you</b>') + '<small>from</small>Mr. and Mrs.<br>Tahir';
   const bow = piece(A, 'bow', 12, { b: [260, 594, 236, 198], pop: false }); bow.style.transformOrigin = '50% 23%';
   const R = rope(lay(A, 16), 14, 360, 0), CURVE = [[378, 648], [386, 700], [372, 752], [334, 800], [286, 842], [236, 884], [206, 926], [192, 962]].map(([x, y]) => ({ x, y }));
   const him = mini(A, 'him-tangle', 566, 128, 290, 60, 'hang'), her = mini(A, 'her-laugh', 238, 392, 225, 40, 'sit'); el('i', 'line', him.sw).style.left = '49%'; him.says = ['Koi madad karo!', 'Neeche utaro!', 'Yeh plan ka hissa tha.']; her.says = ['Gift pack karna tha, khud ko nahi!', 'Hahaha!', 'Dhaaga kheencho!'];
@@ -436,7 +443,7 @@ const egg = (id, t) => {
   /* the doors, folded inside the parcel */
   const L = piece(B, 'doorL', -8, { pop: false }), D = piece(B, 'doorR', -8, { pop: false }); L.style.transformOrigin = '0 50%'; D.style.transformOrigin = '100% 50%';
   piece(B, 'doorframe', 0, { grow: 1.03, pop: false });
-  const t = tag(B, 178, 128, 400, '<span class="t">Awab &amp; Aiman</span>', 100); t.classList.remove('wait'); t.style.padding = '1.7em 1em 1.8em'; t.firstChild.style.cssText = 'white-space:nowrap;font-size:max(5.4em,23px)';
+  const t = tag(B, 178, 128, 400, (GUEST ? `<span style="display:block;margin-bottom:.3em;font:400 max(${GUEST.length > 22 ? 2.8 : 3.3}em,15px)/1.2 Ruqaa,Georgia,serif;color:var(--rose);text-wrap:balance;overflow-wrap:anywhere">${GUEST},</span>` : '') + '<span class="t" data-h>Mr. and Mrs. Tahir</span><span style="display:block;margin-top:.35em;font:400 max(2.7em,14px)/1.3 Ale,sans-serif">invite you to their<br>son\'s nikkah</span>', 100); t.classList.remove('wait'); t.style.padding = '1.4em 1em 1.5em'; t.querySelector('[data-h]').style.cssText = 'white-space:nowrap;line-height:1.12;font-size:max(4.1em,19px)';
   const doze = piece(B, 'catB', 95, { b: [300, 1236, 122, 79], src: 'cat-sleep' });
   const hk = mini(B, 'him-knock', 172, 1210, 250, 70), hs = mini(B, 'her-sit', 556, 1196, 205, 70, 'sit'); hk.says = ['Knock kar raha hun na!', 'Phool bhi laya hun.', 'Aram se, sherwani!'];
   let n = 0, open = 0, grab = null, rest = CURVE[7];
@@ -530,7 +537,7 @@ const egg = (id, t) => {
 {
   const s = mk(); scenes.push(s);
   piece(s, 'garden-far', -280, { grow: 1.1, pop: false }); piece(s, 'g-him', -10, { pop: false }); const link = rope(lay(s, 2), 14, 205, 900); piece(s, 'g-her', 14, { pop: false }); piece(s, 'g-blL', 80, { pop: false }); piece(s, 'g-blR', 80, { pop: false });
-  const t = tag(s, 158, 172, 440, '<span class="s" style="margin:0 0 .3em">invite you to their nikkah</span><span class="t">Sunday<br>3 January 2027</span>');
+  const t = tag(s, 158, 172, 440, '<span class="s" style="margin:0 0 .3em">invite you to their son\'s nikkah</span><span class="t">Sunday<br>3 January 2027</span>');
   const lie = mini(s, 'him-lie', 150, 1318, 128, 110, 'foot', false), swing = mini(s, 'her-swing', 636, 392, 216, 100, 'hang', false); for (const x of [.215, .735]) el('i', 'line', swing.sw).style.left = x * 100 + '%'; swing.says = ['Aur tez!', 'Yeh jhoola mera hai.', 'Hehe!']; lie.says = ['Kitni pyari hein.', 'Phool achay hein. Main bhi.', 'Subah ho gayi?'];
   const cv = el('canvas', 'wait', s), wipe = spr(fx, .46), lead = cord(fx, 1.1), PATH = 'M118 1226C420 1290 700 1110 560 930S60 850 150 640S640 610 600 430S470 250 378 236'; wipe.style.visibility = 'hidden'; cv.style.transform = 'translateZ(14em) scale(.8923)';
   const fly = box(el('button', 'pz mi', lay(s, 116)), 0, 0, 112, 87); fly.setAttribute('aria-label', 'A yellow butterfly'); fly.sw = el('div', 'sw', fly); fly.img = pic(fly.sw, 'butter'); let caught = 0, fx0 = { x: 120, y: 520 };
@@ -551,7 +558,7 @@ const egg = (id, t) => {
   const clear = () => {
     if (done) return; done = true; level('rub', 0, .1); hush(); cv.style.transition = 'opacity 1s'; cv.style.opacity = 0; wipe.style.visibility = 'hidden'; cue.hidden = true; setMix({ duff2: .9, birds: .6 }); lead.d('');
     later(1000, () => cv.classList.add('wait')); later(500, () => { petals(26, 378, 600); fly.classList.remove('wait'); for (const m of [lie, swing]) { m.classList.remove('wait'); boing(m) } });
-    later(1100, () => { drop(t); live.textContent = 'You are invited to their nikkah. Sunday, 3 January 2027.' }); later(1600, () => { link.pluck(-16); play('twang', .4, 1.2) }); later(2600, () => next('Walk with them'));
+    later(1100, () => { drop(t); live.textContent = 'Mr. and Mrs. Tahir invite you to their son\'s nikkah. Sunday, 3 January 2027.' }); later(1600, () => { link.pluck(-16); play('twang', .4, 1.2) }); later(2600, () => next('Walk with them'));
   };
   const auto = async () => { if (done) return; cue.hidden = true; level('rub', .6, .2); last = null; const me = gen, Q = along(lead, PATH, 64); for (let k = 0; k < 2 && !done; k++) for (const q of Q) { if (done || me !== gen) return; at((q.x + k * 90 - V.x0) * U, (q.y + k * 60 - V.y0) * U); await wait(26) } };
   const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
@@ -653,6 +660,7 @@ const egg = (id, t) => {
   s.enter = () => { for (const x of [him, her]) { x.classList.remove('wait'); boing(x) } setMix({ duff2: .8, night: .35 }); say('Pull one last time', pull) };
 }
 
+if (GUEST) { $('#dear').hidden = false; $('#dear').textContent = 'Dear ' + GUEST + ',' }
 /* ---------- scroll, notebook ---------- */
 const scroll = $('#scroll'), sheet = $('#sheet'), veil = $('#veil'), nb = $('#note'); let back, sit = [];
 const openScroll = (end, to) => {
@@ -675,7 +683,7 @@ document.querySelectorAll('[data-map]').forEach(a => a.href = MAPS[a.dataset.map
   const left = Math.round((Date.UTC(DAY[0], DAY[1] - 1, DAY[2]) - Date.UTC(p.year, p.month - 1, p.day)) / 864e5), shut = Math.max(0, Math.min(9, left));
   $('#roses').innerHTML = Array.from({ length: 9 }, (_, i) => `<img alt="" src="img/p-${i < 9 - shut ? 'bloom' : 'bud'}.webp">`).join('');
   $('#days').textContent = left > 1 ? left + ' days to go' : left === 1 ? 'Tomorrow' : left === 0 ? 'Today' : 'Alhamdulillah';
-  if (left < 0) { $('#line').textContent = 'are married'; $('#cal').remove(); $('#dua').textContent = 'Thank you for your duas and for being with us.' }
+  if (left < 0) { $('#line').textContent = 'thank you for coming to their son\'s nikkah'; $('#cal').remove(); $('#dua').textContent = 'Thank you for your duas and for being with us.' }
 }
 /* ---------- moving from one page to the next: the two of them do the work ---------- */
 const walk = $('#walk'), ends = f => { const l = []; return { once: (k, u, g) => { if (u >= k && !l.includes(k)) { l.push(k); g() } } } };
