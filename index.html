@@ -207,8 +207,8 @@ a.cal{justify-self:stretch;background:var(--rose);color:#fff;border-radius:22px;
       <p id="pair">Muhammad Awab Tahir<br><span style="color:var(--rose);font-size:.85em">and</span><br>Aiman Naveed</p>
       <p class="d">Sunday, 3 January 2027</p>
       <div class="perch" aria-hidden="true"></div>
-      <div class="ev"><b>12 noon</b><h2>Nikkah</h2><p>Grand Jamia Masjid, Bahria Town, Lahore</p><a class="go" data-map="mosque" target="_blank" rel="noopener">Open map</a></div>
-      <div class="ev"><b>2 pm</b><h2>Lunch</h2><p>AlKhan Buffet, Raiwind Road, Lahore<br><strong>Please reach by 2 pm. The buffet opens at 3 pm.</strong></p><a class="go" data-map="lunch" target="_blank" rel="noopener">Open map</a></div>
+      <div class="ev"><b>3 pm</b><h2>Nikkah</h2><p>Grand Jamia Masjid, Bahria Town, Lahore</p><a class="go" data-map="mosque" target="_blank" rel="noopener">Open map</a></div>
+      <div class="ev"><b>5 pm</b><h2>Buffet</h2><p>Banera Country Club, Bahria Town, Lahore<br><strong>Right opposite the Grand Mosque.</strong></p><a class="go" data-map="lunch" target="_blank" rel="noopener">Open map</a></div>
       <div><div id="roses" aria-hidden="true"></div><p id="days"></p></div>
       <a class="go cal" id="cal" target="_blank" rel="noopener">Add to calendar</a>
       <p id="dua">Please remember us in your duas.</p>
@@ -232,12 +232,12 @@ addEventListener('hashchange', () => location.reload());
 const DAY = [2027, 1, 3];                       // year, month, day (Lahore time)
 const MAPS = {
   mosque: 'https://www.google.com/maps/search/?api=1&query=Grand+Jamia+Masjid+Bahria+Town+Lahore&query_place_id=ChIJ3xlx_oj_GDkRCXWITCiG09A',
-  lunch: 'https://www.google.com/maps/search/?api=1&query=AlKhan+Raiwind+Road+Lahore&query_place_id=ChIJ1b_c5r0BGTkRTq867b2BYow'
+  lunch: 'https://www.google.com/maps/search/?api=1&query=Banera+Country+Club+Bahria+Town+Lahore&query_place_id=ChIJlepUCh7_GDkRNydQTG5UFkE'
 };
 const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Awab and Aiman's nikkah") +
-  '&dates=20270103T120000/20270103T170000&ctz=Asia/Karachi&location=' + encodeURIComponent('Grand Jamia Masjid, Bahria Town, Lahore') +
-  '&details=' + encodeURIComponent('Nikkah at 12 noon. Lunch at AlKhan Buffet, Raiwind Road, Lahore. Please reach by 2 pm. The buffet opens at 3 pm.');
-const CHAPTERS = ['A parcel for you', 'The night before', 'One foggy morning', '3 January, 12 noon', '2 pm, and everyone is hungry', 'One last thing'];
+  '&dates=20270103T150000/20270103T190000&ctz=Asia/Karachi&location=' + encodeURIComponent('Grand Jamia Masjid, Bahria Town, Lahore') +
+  '&details=' + encodeURIComponent('Nikkah at 3 pm. Buffet at 5 pm at Banera Country Club, Bahria Town, Lahore, right opposite the Grand Mosque.');
+const CHAPTERS = ['A parcel for you', 'The night before', 'One foggy morning', '3 January, 3 pm', '5 pm, and everyone is hungry', 'One last thing'];
 /* ---------- the 8 secrets: name, then the hint ---------- */
 const EGGS = {
   cam: 'On the first page, something wants to take your picture.',
@@ -246,7 +246,7 @@ const EGGS = {
   moon: 'The night before: the moon knows how to smile.',
   fly: 'In the garden, catch the yellow one.',
   rain: 'At the nikkah, everyone fights for these at the end.',
-  plate: 'On the road to lunch, read the number plate.',
+  plate: 'On the road to the buffet, read the number plate.',
   food: 'After the ride, look at the biryani.'
 };
 /* ---------- what the little ones say when you tap them ---------- */
@@ -585,7 +585,7 @@ const egg = (id, t) => {
   const draw = tied => { const { y, r } = K, x = 378, a = her.y0 + 6, b = him.y0 + 6; c.d(tied ? `M150 ${f1(a)}V-20M228 -20L${x} ${f1(y)}L528 -20M606 -20V${f1(b)}` : `M150 ${f1(a)}V-20M228 -20C262 ${f1(y * .5)} ${x - r * .9} ${f1(y - r * .5)} ${x} ${f1(y)}C${f1(x + r * 1.5)} ${f1(y + r * .9)} ${f1(x + r)} ${f1(y + r * 2.1)} ${x} ${f1(y + r * 2.1)}C${f1(x - r)} ${f1(y + r * 2.1)} ${f1(x - r * 1.5)} ${f1(y + r * .9)} ${x} ${f1(y)}C${f1(x + r * .9)} ${f1(y - r * .5)} 494 ${f1(y * .5)} 528 -20M606 -20V${f1(b)}`) };
   const put = (n, y) => { n.y0 = y; n.style.transform = `translateY(${f1(y - 330) / 10}em)` };
   const heart = piece(s, 'knot', 122, { b: [288, 100, 180, 136], pop: false }); heart.classList.add('wait');
-  const t = tag(s, 206, 262, 344, `<span class="t">12 noon</span><span class="s">Grand Jamia Masjid<br>Bahria Town, Lahore</span><a href="${MAPS.mosque}" target="_blank" rel="noopener">Open map</a>`, 128);
+  const t = tag(s, 206, 262, 344, `<span class="t">3 pm</span><span class="s">Grand Jamia Masjid<br>Bahria Town, Lahore</span><a href="${MAPS.mosque}" target="_blank" rel="noopener">Open map</a>`, 128);
   const both = mini(s, 'both-wave', 128, 1318, 176, 122, 'foot', false); both.says = ['Ab haath pakar sakte hein!', 'Alhamdulillah!', 'Dua mein yaad rakhna.'];
   hit(s, 330, 840, 124, 118, 'A bag of nikkah sweets', b => {
     play('zip', .6, 1.5); play('roll', .8, 1.1, .2); rain(['date1', 'sugar1', 'date2', 'sugar2'], 38, 23, 34); egg('rain', b);
@@ -601,8 +601,8 @@ const egg = (id, t) => {
     cue.hidden = true; play('roll', .9, 1, .3);
     str.forEach((x, i) => { const d = i < 2 ? 1 : i > 2 ? -1 : (i % 2 ? 1 : -1); go3(x, [{ transform: 'none' }, { transform: `translateX(${-d * (12 + 5 * Math.abs(i - 2))}em) rotate(${d * 9}deg)`, offset: .6 }, { transform: `translateX(${-d * (13 + 5 * Math.abs(i - 2))}em) rotate(${d * 3}deg)` }], { duration: 1700, delay: 250, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }) });
     later(700, () => { K.y = 176; draw(true); heart.classList.remove('wait'); boing(heart); play('twang', 1, 1.3); for (const m of [her, him]) go3(m, [{ transform: m.style.transform }, { transform: 'translateY(150em) rotate(70deg)' }], { duration: 800, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }); her.y0 = him.y0 = -40; draw(true) });
-    later(1300, () => petals(34, 378, 520, 460)); later(1700, () => { drop(t); live.textContent = 'Nikkah at 12 noon, Grand Jamia Masjid, Bahria Town, Lahore.' });
-    later(2100, () => { both.classList.remove('wait'); boing(both) }); later(2600, () => bub(both.says[0], both, 3200)); later(4000, () => next('Chalo, lunch!'));
+    later(1300, () => petals(34, 378, 520, 460)); later(1700, () => { drop(t); live.textContent = 'Nikkah at 3 pm, Grand Jamia Masjid, Bahria Town, Lahore.' });
+    later(2100, () => { both.classList.remove('wait'); boing(both) }); later(2600, () => bub(both.says[0], both, 3200)); later(4000, () => next('Chalo, khana!'));
   };
   hit(s, 110, 560, 540, 270, 'Say qubool hai', yes, 64);
   s.ready = () => { n = 0; for (const m of [t, heart, both]) m.classList.add('wait'); for (const x of [...str, her, him]) x.getAnimations().forEach(y => y.cancel()); K.y = 330; K.r = 92; put(her, 330); put(him, 330); draw() };
@@ -614,10 +614,10 @@ const egg = (id, t) => {
   const A = piece(s, 'road-far', -280, { grow: 1.1, pop: false }), B = piece(s, 'road-far', -279, { grow: 1.1, pop: false }); for (const x of [A, B]) x.style.transformOrigin = '50% 60%';
   const tow = [cord(lay(s, 34), .7), cord(lay(s, 34), .7)], v = piece(s, 'vespa-cut', 40); v.style.transformOrigin = '45% 97%';
   const l = lay(s, 122), her = spr(l, .46), him = spr(l, .43), HX = { 'her-ski': [.92, .47], 'him-ski': [.88, .45], 'her-fly': [.95, .32], 'him-fly': [.06, .42] }; for (const n of [her, him]) { n.classList.add('mi'); n.onclick = () => poke(n) } her.says = ['Aur tez!', 'Wooohooo!', 'Haath mat chhorna!']; him.says = ['Aahista!', 'Mera chashma!', 'Biryani thandi ho jaye gi!'];
-  const sign = piece(s, 'p-sign', 116, { b: [462, 1000, 226, 263], pop: false }); sign.classList.add('wait'); sign.img.style.scale = '-1 1'; const sl = el('div', 'r', sign); sl.textContent = 'Al-Khan'; Object.assign(sl.style, { position: 'absolute', fontSize: '3.8em', left: '1.05em', top: '.55em', width: '4.6em', textShadow: '0 .04em .1em #2b1420', textAlign: 'center', color: '#fff6df' });
+  const sign = piece(s, 'p-sign', 116, { b: [462, 1000, 226, 263], pop: false }); sign.classList.add('wait'); sign.img.style.scale = '-1 1'; const sl = el('div', 'r', sign); sl.textContent = 'Banera'; Object.assign(sl.style, { position: 'absolute', fontSize: '3.8em', left: '1.05em', top: '.55em', width: '4.6em', textShadow: '0 .04em .1em #2b1420', textAlign: 'center', color: '#fff6df' });
   const eat = mini(s, 'both-eat', 142, 1288, 200, 118, 'foot', false); eat.says = ['Bismillah!', 'Pehle biryani, phir photo.', 'Aap bhi aa jaen.']; hit({ book: eat }, 0, 0, 1, 1, 'A plate of biryani', b => { play('fold', .6, 1.3); egg('food', b); dlg('plan') });
   { const d = eat.lastElementChild; Object.assign(d.style, { transform: 'none', left: '14%', right: '0', top: '68%', bottom: '0', perspective: 'none' }); Object.assign(d.firstElementChild.style, { width: '100%', height: '100%', left: 0, top: 0 }) }
-  const t = tag(s, 158, 150, 440, `<span class="t">Lunch, 2 pm</span><span class="s"><b>Please reach by 2 pm.<br>The buffet opens at 3 pm.</b></span><span class="s">AlKhan Buffet<br>Raiwind Road, Lahore</span><a href="${MAPS.lunch}" target="_blank" rel="noopener">Open map</a>`, 128);
+  const t = tag(s, 158, 150, 440, `<span class="t">Buffet, 5 pm</span><span class="s"><b>Right opposite<br>the Grand Mosque.</b></span><span class="s">Banera Country Club<br>Bahria Town, Lahore</span><a href="${MAPS.lunch}" target="_blank" rel="noopener">Open map</a>`, 128);
   const air = lay(s, 124); let on = false, p = 0, dist = 0, speed = 0, done = false, drops = 0, lift = 0, gone = 0;
   const pull = (n, i, name, x, y, r, fl, c) => { n.set(name, x, y, r, fl); const m = M[name], [hx, hy] = HX[name], w = m[0] * c, h = m[1] * c, X = x - w / 2 + w * (fl < 0 ? 1 - hx : hx), Y = y - h + m[2] * c + h * hy, ax = 622, ay = 1010, sag = 90 * (1 - speed); tow[i].d(gone ? '' : `M${ax} ${ay}Q${f1((X + ax) / 2)} ${f1((Y + ay) / 2 + sag)} ${f1(X)} ${f1(Y)}`) };
   s.tick = (ts, dt) => {
@@ -632,7 +632,7 @@ const egg = (id, t) => {
     if (dist > 4.6 && !done) arrive();
   };
   const ride = y => { if (done || busy) return; on = y; level('scoot', y ? .8 : 0, y ? .3 : .5); if (y) { setMix({ duff3: 1, duff4: .8, scoot: .8 }, .5); if (dist > .8 && !ride.b) { ride.b = 1; later(900, () => bub('Aur tez!', her)) } } else setMix({ duff3: .6, birds: .3 }, .9); cue.classList.toggle('beat', !y); cue.textContent = y ? 'Chalo, chalo!' : dist > .3 ? 'Hold again, almost there' : 'Hold to ride' };
-  const arrive = () => { done = true; on = false; hush(); level('scoot', 0, .8); setMix({ duff3: 1, duff4: .7 }); cue.hidden = true; play('roll', .8); later(700, () => { gone = 1; for (const n of [her, him]) go3(n.sw, [{ transform: 'none' }, { transform: 'scale(0) rotate(200deg)' }], { duration: 300, fill: 'forwards' }) }); later(900, () => { sign.classList.remove('wait'); play('pop1', .9); if (!RM) sign.animate([{ transform: 'rotateX(86deg)' }, { transform: 'rotateX(-9deg)', offset: .6 }, { transform: 'none' }], { duration: 700 }); eat.classList.remove('wait'); boing(eat); petals(30, 378, 800, 460) }); later(1600, () => { drop(t); live.textContent = 'Lunch at AlKhan Buffet, Raiwind Road, Lahore. Please reach by 2 pm. The buffet opens at 3 pm.' }); later(2300, () => bub('Bismillah!', eat)); later(3300, () => next('One last thing')) };
+  const arrive = () => { done = true; on = false; hush(); level('scoot', 0, .8); setMix({ duff3: 1, duff4: .7 }); cue.hidden = true; play('roll', .8); later(700, () => { gone = 1; for (const n of [her, him]) go3(n.sw, [{ transform: 'none' }, { transform: 'scale(0) rotate(200deg)' }], { duration: 300, fill: 'forwards' }) }); later(900, () => { sign.classList.remove('wait'); play('pop1', .9); if (!RM) sign.animate([{ transform: 'rotateX(86deg)' }, { transform: 'rotateX(-9deg)', offset: .6 }, { transform: 'none' }], { duration: 700 }); eat.classList.remove('wait'); boing(eat); petals(30, 378, 800, 460) }); later(1600, () => { drop(t); live.textContent = 'Buffet at 5 pm, Banera Country Club, Bahria Town, Lahore, right opposite the Grand Mosque.' }); later(2300, () => bub('Bismillah!', eat)); later(3300, () => next('One last thing')) };
   hit(s, 122, 1080, 82, 56, 'Number plate, 25 01', b => { egg('plate', b); note(true) }, 131);
   hit(s, 200, 850, 130, 150, 'The cat in the basket', b => bub('Santa ne lift maangi thi.', b), 131);
   hit(s, 306, 880, 56, 110, 'Her smile in a gold locket', b => bub('Gummy > everything', b), 132);
